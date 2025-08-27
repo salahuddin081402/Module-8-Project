@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Declicious Restaurant</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons (for navbar icons) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+
+    /* Requirement-1: Smooth scroll */
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    section[id] { scroll-margin-top: 68px; }
+
+    /* Requirement-2: Parallax hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      --hero-img: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8cmVzdGF1cmFudHxlbnwwfHx8fDE2OTU2MjI5NzY&ixlib=rb-4.0.3&q=80&w=1920');
+      background-image: var(--hero-img);
+      background-size: cover;
+      background-position: center calc(50% + var(--parallax-y, 0px));
+      background-repeat: no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55));
+      pointer-events: none;
+    }
+
+    /* Menu card images */
+    .menu-item img{
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease; /* smooth zoom */
+    }
+
+    /* Requirement-4: Hover effects on cards */
+    .menu-item .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      overflow: hidden; /* ensures zoomed image doesn’t spill outside */
+    }
+    .menu-item .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    .menu-item .card:hover img {
+      transform: scale(1.05); /* slight zoom on image */
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Delicious</a>
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nabarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nabarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#about"><i class="bi bi-info-circle me-1"></i>About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#menu"><i class="bi bi-egg-fried me-1"></i>Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact"><i class="bi bi-telephone me-1"></i>Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (Parallax) -->
+  <section class="hero">
+    <div>
+      <h1>Welcome To Delicious</h1>
+      <p>Experience the taste of perfection</p>
+      <a href="#menu" class="btn btn-warning btn btn-lg mt-3">View Menu</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-5">
+    <div class="conatiner text-center"><!-- kept your typo for minimal edit -->
+      <h2>About Us</h2>
+      <p class="lead">
+        Delicious Restaurant offers a blend of traditional and modern flavors. We use the freshest
+        ingredients and craft each dish with love.
+      </p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-4">Our Menu</h2>
+      <div class="row g-4">
+
+        <div class="col-md-4 col-lg-3 menu-item">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800" alt="Dish-1 Image">
+            <div class="card-body">
+              <h5 class="card-title">Grilled Stick</h5>
+              <p class="card-text">$25</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3 menu-item">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800" alt="Dish-2 Image">
+            <div class="card-body">
+              <h5 class="card-title">Grilled Stick</h5>
+              <p class="card-text">$25</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3 menu-item">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800" alt="Dish-3 Image">
+            <div class="card-body">
+              <h5 class="card-title">Grilled Stick</h5>
+              <p class="card-text">$25</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3 menu-item">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800" alt="Dish-4 Image">
+            <div class="card-body">
+              <h5 class="card-title">Grilled Stick</h5>
+              <p class="card-text">$25</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Reserve a Table</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <input type="text" class="form-control" placeholder="Name" required>
+        </div>
+        <div class="col-md-4">
+          <input type="email" class="form-control" placeholder="Email" required>
+        </div>
+        <div class="col-md-4">
+          <input type="tel" class="form-control" placeholder="Phone" required>
+        </div>
+        <div class="col-md-4">
+          <input type="date" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <input type="time" class="form-control" required>
+        </div>
+        <div class="col-12 text-center">
+          <button type="button" class="btn btn-warning btn-lg mt-3">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white py-4 text-center">
+    &copy; 2025 Delicious Restaurant. All rights reserved.
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Parallax script -->
+  <script>
+  (function () {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+
+    let ticking = false;
+    const speed = 0.60;
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          const offset = -rect.top;
+          hero.style.setProperty('--parallax-y', (offset * speed) + 'px');
+        }
+        ticking = false;
+      });
+    }
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!prefersReduced.matches) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    } else {
+      hero.style.setProperty('--parallax-y', '0px');
+    }
+  })();
+  </script>
+</body>
+</html>
